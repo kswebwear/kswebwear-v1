@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Send } from "lucide-react";
+import { sendGAEvent } from "@next/third-parties/google";
 import Button from "@/components/ks/Button";
 import { SITE_CONFIG, waLink } from "@/lib/constants";
 
@@ -49,6 +50,8 @@ export default function ContactForm() {
     );
 
     window.open(`${SITE_CONFIG.whatsappLink}?text=${message}`, "_blank", "noopener,noreferrer");
+    // window.open isn't a link click, so GA's outbound-click tracking misses it
+    sendGAEvent("event", "generate_lead", { method: "whatsapp_form", service: data.service });
 
     setSubmitted(true);
     reset();
