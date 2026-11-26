@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, Inter, Sora } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "../styles/tokens.css";
 import "./globals.css";
 import UtilityStrip from "@/components/ks/UtilityStrip";
@@ -34,6 +35,9 @@ const sora = Sora({
   variable: "--font-sora",
   display: "swap",
 });
+
+// Set in Vercel (Production only) so previews and local dev don't pollute the stats.
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
   title: {
@@ -87,6 +91,7 @@ export default function RootLayout({
         <SiteFooter />
         <MobileActionBar />
       </body>
+      {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }
