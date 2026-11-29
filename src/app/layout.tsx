@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.name,
-  metadataBase: new URL("https://kswebwear.com.au"),
+  metadataBase: new URL("https://www.kswebwear.com.au"),
   openGraph: {
     type: "website",
     locale: "en_AU",
