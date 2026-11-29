@@ -124,6 +124,11 @@ export const FAQS = [
       "Basic layout assistance available. Final artwork required for printing.",
   },
   {
+    question: "Can I print logos, team badges or artwork I didn't create?",
+    answer:
+      "We print the artwork you supply. By sending us a design you confirm you own it or have permission to use it, including any logos, brand names, club or team badges, characters and trademarks. Getting any licences is your responsibility, and KS Web & Wear is not liable for artwork customers supply. We may decline designs we believe infringe someone else's rights.",
+  },
+  {
     question: "Can I bring my own shirts?",
     answer:
       "We print on our supplied shirts only to ensure print quality and durability.",
@@ -194,6 +199,11 @@ export const HOME_FAQS = [
     question: "What file should I send?",
     answer:
       "A PNG or PDF works best, but a photo or sketch is fine. If it needs tidying up, we will tell you before anything prints.",
+  },
+  {
+    question: "Can I use logos or artwork I didn't create?",
+    answer:
+      "Only if you own it or have permission. By sending a design you confirm you have the rights to use it, including any logos, club badges or trademarks. Licences are your responsibility.",
   },
   {
     question: "Can I mix sizes in one order?",
