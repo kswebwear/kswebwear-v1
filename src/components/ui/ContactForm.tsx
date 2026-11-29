@@ -35,6 +35,8 @@ export default function ContactForm() {
   } = useForm<FormData>();
 
   const onSubmit = async (data: FormData) => {
+    // Runs on submit, not during render
+    // eslint-disable-next-line react-hooks/purity
     const now = Date.now();
     if (now - lastSubmitTime < 5000) return;
     setLastSubmitTime(now);
