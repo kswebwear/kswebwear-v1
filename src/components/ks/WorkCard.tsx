@@ -25,7 +25,7 @@ export default function WorkCard({ title, meta, src, priority }: WorkCardProps) 
           <span className="ks-label absolute bottom-3.5 left-3.5 text-ks-muted">[Photo]</span>
         )}
       </div>
-      <figcaption className="flex items-baseline justify-between gap-3">
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-ks-body font-bold">{title}</span>
         <span className="ks-label whitespace-nowrap text-ks-muted">{meta}</span>
       </figcaption>

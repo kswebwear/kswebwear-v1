@@ -3,11 +3,14 @@ import { Archivo, IBM_Plex_Mono, Inter, Sora } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "../styles/tokens.css";
 import "./globals.css";
+import "../styles/season.css";
 import UtilityStrip from "@/components/ks/UtilityStrip";
 import SiteHeader from "@/components/ks/SiteHeader";
 import SiteFooter from "@/components/ks/SiteFooter";
 import MobileActionBar from "@/components/ks/MobileActionBar";
+import Snow from "@/components/season/Snow";
 import { SITE_CONFIG } from "@/lib/constants";
+import { XMAS, xmasActive } from "@/lib/season";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -38,6 +41,10 @@ const sora = Sora({
 
 // Set in Vercel (Production only) so previews and local dev don't pollute the stats.
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
+// Runs before first paint. Pages are built once, so this is what turns the Christmas theme
+// off after XMAS.end, and it restores the visitor's "snow off" choice.
+const seasonGuard = `(function(){try{var r=document.documentElement,t=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date());if(t>"${XMAS.end}")r.removeAttribute("data-season");if(localStorage.getItem("ks-snow")==="off")r.setAttribute("data-snow","off")}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: {
@@ -82,14 +89,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const xmas = xmasActive();
+
   return (
-    <html lang="en-AU" className={`${archivo.variable} ${plexMono.variable} ${inter.variable} ${sora.variable}`}>
+    <html
+      lang="en-AU"
+      className={`${archivo.variable} ${plexMono.variable} ${inter.variable} ${sora.variable}`}
+      data-season={xmas ? "xmas" : undefined}
+      suppressHydrationWarning
+    >
       <body className="font-ks-sans antialiased">
+        {xmas && <script dangerouslySetInnerHTML={{ __html: seasonGuard }} />}
         <UtilityStrip />
-        <SiteHeader />
+        <SiteHeader festive={xmas} />
         <main>{children}</main>
         <SiteFooter />
         <MobileActionBar />
+        {xmas && <Snow />}
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>

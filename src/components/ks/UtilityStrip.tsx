@@ -1,10 +1,17 @@
+import XmasCountdown from "@/components/season/XmasCountdown";
 import { SITE_CONFIG } from "@/lib/constants";
+import { xmasActive } from "@/lib/season";
 
 export default function UtilityStrip() {
   return (
-    <div className="bg-ks-ink font-ks-mono text-ks-label tracking-[0.04em] text-ks-paper">
+    <div className="ks-strip bg-ks-ink font-ks-mono text-ks-label tracking-[0.04em] text-ks-paper">
       <div className="ks-container flex flex-wrap justify-between gap-x-6 gap-y-2 py-2.5">
-        <span>DTF PRINTING · TALLAWONG NSW 2762 · FROM 2 SHIRTS</span>
+        <span className="season-off">DTF PRINTING · TALLAWONG NSW 2762 · FROM 2 SHIRTS</span>
+        {xmasActive() && (
+          <span className="season-only uppercase">
+            <XmasCountdown />
+          </span>
+        )}
         <a
           href={SITE_CONFIG.whatsappLink}
           target="_blank"

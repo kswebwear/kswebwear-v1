@@ -1,6 +1,8 @@
 import Link from "next/link";
 import LogoMark from "./LogoMark";
+import SnowToggle from "@/components/season/SnowToggle";
 import { SITE_CONFIG } from "@/lib/constants";
+import { xmasActive } from "@/lib/season";
 
 const linkClass = "inline-flex min-h-6 items-center text-ks-paper no-underline hover:underline";
 const colHead = "ks-label text-ks-on-dark-muted";
@@ -53,6 +55,7 @@ export default function SiteFooter() {
             © {year} {SITE_CONFIG.name}
             {SITE_CONFIG.abn && ` · ABN ${SITE_CONFIG.abn}`}
           </span>
+          {xmasActive() && <SnowToggle />}
           <span>{SITE_CONFIG.legalName}</span>
         </div>
       </div>
