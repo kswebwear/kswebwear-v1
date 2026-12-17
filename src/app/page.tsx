@@ -7,8 +7,10 @@ import HomeHow from "@/components/home/HomeHow";
 import HomeAudience from "@/components/home/HomeAudience";
 import HomeFaq from "@/components/home/HomeFaq";
 import CtaBand from "@/components/ks/CtaBand";
+import HomeChristmas from "@/components/season/HomeChristmas";
 import Button from "@/components/ks/Button";
 import { waLink } from "@/lib/constants";
+import { xmasActive } from "@/lib/season";
 
 export const metadata: Metadata = {
   title: "KS Web & Wear | Custom T-Shirt Printing Tallawong NSW",
@@ -20,6 +22,7 @@ export default function Home() {
   return (
     <>
       <HomeHero />
+      {xmasActive() && <HomeChristmas />}
       <HomePricing />
       <HomeWork />
       <HomeHow />

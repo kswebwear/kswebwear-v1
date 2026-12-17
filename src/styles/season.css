@@ -1,0 +1,173 @@
+/* Christmas theme. Everything is scoped to html[data-season="xmas"], which the root layout
+   sets between XMAS.start and XMAS.end (src/lib/season.ts). Animations are transform and
+   opacity only, and all of them stop under prefers-reduced-motion. */
+
+:root {
+  --xmas-pine: #0F3D2E;
+  --xmas-pine-line: #2A5A49;
+  --xmas-gold: #E0A526;
+  --xmas-green: #1E7A4C;
+  /* Icy blue rather than white, so flakes still show on the paper background. */
+  --xmas-snow: #7FA9CB;
+}
+
+/* Put these on wrappers that carry no display utility of their own. */
+.season-only {
+  display: none;
+}
+html[data-season="xmas"] .season-only {
+  display: revert;
+}
+html[data-season="xmas"] .season-off {
+  display: none;
+}
+
+html[data-season="xmas"] .ks-strip {
+  background: var(--xmas-pine);
+}
+
+/* Fairy lights: a row of swags, one bulb hanging from each. */
+.xmas-lights {
+  position: absolute;
+  inset: 100% 0 auto 0;
+  z-index: 10;
+  height: 30px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-lights > div {
+  display: flex;
+  width: max-content;
+}
+.xmas-lights i {
+  --c: var(--ks-accent);
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 10px;
+  border-bottom: 1.5px solid var(--ks-ink);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.xmas-lights i:nth-child(3n + 2) {
+  --c: var(--xmas-gold);
+}
+.xmas-lights i:nth-child(3n) {
+  --c: var(--xmas-green);
+}
+.xmas-lights i::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 3px;
+  background: var(--ks-ink);
+}
+.xmas-lights i::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 3px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 8px 1px var(--c);
+}
+/* Only every second bulb twinkles: half the layers, and it reads as a real string. */
+.xmas-lights i:nth-child(odd)::after {
+  animation: xmas-twinkle 2.6s ease-in-out infinite;
+}
+.xmas-lights i:nth-child(4n + 1)::after {
+  animation-delay: -1.3s;
+}
+@keyframes xmas-twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Snow sits under the mobile action bar (z-40) and never takes pointer events. */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.xmas-snow svg {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  fill: none;
+  stroke: var(--xmas-snow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: xmas-fall var(--d) linear var(--o) infinite;
+  will-change: transform;
+}
+@keyframes xmas-fall {
+  to {
+    transform: translate3d(var(--drift), 108vh, 0) rotate(200deg);
+  }
+}
+html[data-snow="off"] .xmas-snow {
+  display: none;
+}
+@media (max-width: 767px) {
+  .xmas-snow svg:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+.xmas-snow-toggle span:last-child,
+html[data-snow="off"] .xmas-snow-toggle span:first-child {
+  display: none;
+}
+html[data-snow="off"] .xmas-snow-toggle span:last-child {
+  display: inline;
+}
+
+.xmas-hat {
+  position: absolute;
+  /* The roundel sits inset in the logo PNG, so this lands on its top-left shoulder. */
+  top: -5px;
+  left: 2px;
+  width: 22px;
+  height: 17px;
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+/* Gift tag: clipped top corners and a punched hole. */
+.xmas-tag {
+  clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%, 0 20px);
+  transition: transform 150ms ease-out;
+}
+.xmas-tag:hover {
+  transform: translateY(-4px);
+}
+.xmas-tag-hole {
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--xmas-pine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .xmas-snow,
+  html .xmas-snow-toggle {
+    display: none !important;
+  }
+  .xmas-lights i::after {
+    animation: none !important;
+  }
+  .xmas-tag {
+    transition: none;
+  }
+}
