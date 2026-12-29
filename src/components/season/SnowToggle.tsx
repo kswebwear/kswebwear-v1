@@ -12,11 +12,11 @@ const toggle = () => {
   }
 };
 
-export default function SnowToggle() {
+export default function SnowToggle({ label = "Snow" }: { label?: string }) {
   return (
     <button type="button" onClick={toggle} className="season-only xmas-snow-toggle -my-[13px] py-[13px] underline underline-offset-4 hover:text-ks-paper">
-      <span className="uppercase">Snow: on</span>
-      <span className="uppercase">Snow: off</span>
+      <span className="uppercase">{label}: on</span>
+      <span className="uppercase">{label}: off</span>
     </button>
   );
 }

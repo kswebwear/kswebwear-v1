@@ -8,9 +8,10 @@ import HomeAudience from "@/components/home/HomeAudience";
 import HomeFaq from "@/components/home/HomeFaq";
 import CtaBand from "@/components/ks/CtaBand";
 import HomeChristmas from "@/components/season/HomeChristmas";
+import HomeNewYear from "@/components/season/HomeNewYear";
 import Button from "@/components/ks/Button";
 import { waLink } from "@/lib/constants";
-import { xmasActive } from "@/lib/season";
+import { activeSeason } from "@/lib/season";
 
 export const metadata: Metadata = {
   title: "KS Web & Wear | Custom T-Shirt Printing Tallawong NSW",
@@ -19,10 +20,13 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const season = activeSeason();
+
   return (
     <>
       <HomeHero />
-      {xmasActive() && <HomeChristmas />}
+      {season === "xmas" && <HomeChristmas />}
+      {season === "newyear" && <HomeNewYear />}
       <HomePricing />
       <HomeWork />
       <HomeHow />

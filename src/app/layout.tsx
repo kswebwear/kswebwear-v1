@@ -10,7 +10,7 @@ import SiteFooter from "@/components/ks/SiteFooter";
 import MobileActionBar from "@/components/ks/MobileActionBar";
 import Snow from "@/components/season/Snow";
 import { SITE_CONFIG } from "@/lib/constants";
-import { XMAS, xmasActive } from "@/lib/season";
+import { SEASON_END, activeSeason } from "@/lib/season";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -42,9 +42,9 @@ const sora = Sora({
 // Set in Vercel (Production only) so previews and local dev don't pollute the stats.
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
-// Runs before first paint. Pages are built once, so this is what turns the Christmas theme
-// off after XMAS.end, and it restores the visitor's "snow off" choice.
-const seasonGuard = `(function(){try{var r=document.documentElement,t=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date());if(t>"${XMAS.end}")r.removeAttribute("data-season");if(localStorage.getItem("ks-snow")==="off")r.setAttribute("data-snow","off")}catch(e){}})()`;
+// Runs before first paint. Pages are built once, so this is what turns a seasonal theme
+// off after its end date, and it restores the visitor's "snow off" choice.
+const seasonGuard = (end: string) => `(function(){try{var r=document.documentElement,t=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date());if(t>"${end}")r.removeAttribute("data-season");if(localStorage.getItem("ks-snow")==="off")r.setAttribute("data-snow","off")}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: {
@@ -89,23 +89,23 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const xmas = xmasActive();
+  const season = activeSeason();
 
   return (
     <html
       lang="en-AU"
       className={`${archivo.variable} ${plexMono.variable} ${inter.variable} ${sora.variable}`}
-      data-season={xmas ? "xmas" : undefined}
+      data-season={season ?? undefined}
       suppressHydrationWarning
     >
       <body className="font-ks-sans antialiased">
-        {xmas && <script dangerouslySetInnerHTML={{ __html: seasonGuard }} />}
+        {season && <script dangerouslySetInnerHTML={{ __html: seasonGuard(SEASON_END[season]) }} />}
         <UtilityStrip />
-        <SiteHeader festive={xmas} />
+        <SiteHeader season={season} />
         <main>{children}</main>
         <SiteFooter />
         <MobileActionBar />
-        {xmas && <Snow />}
+        {season && <Snow variant={season === "newyear" ? "confetti" : "snow"} />}
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
