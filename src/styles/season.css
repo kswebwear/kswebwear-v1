@@ -1,5 +1,5 @@
-/* Christmas theme. Everything is scoped to html[data-season="xmas"], which the root layout
-   sets between XMAS.start and XMAS.end (src/lib/season.ts). Animations are transform and
+/* Seasonal themes (Christmas, New Year). Everything is scoped to html[data-season], which the
+   root layout sets while a season in src/lib/season.ts is active. Animations are transform and
    opacity only, and all of them stop under prefers-reduced-motion. */
 
 :root {
@@ -9,21 +9,26 @@
   --xmas-green: #1E7A4C;
   /* Icy blue rather than white, so flakes still show on the paper background. */
   --xmas-snow: #7FA9CB;
+  --ny-midnight: #101B36;
+  --ny-midnight-line: #2C3B63;
 }
 
 /* Put these on wrappers that carry no display utility of their own. */
 .season-only {
   display: none;
 }
-html[data-season="xmas"] .season-only {
+html[data-season] .season-only {
   display: revert;
 }
-html[data-season="xmas"] .season-off {
+html[data-season] .season-off {
   display: none;
 }
 
 html[data-season="xmas"] .ks-strip {
   background: var(--xmas-pine);
+}
+html[data-season="newyear"] .ks-strip {
+  background: var(--ny-midnight);
 }
 
 /* Fairy lights: a row of swags, one bulb hanging from each. */
@@ -81,6 +86,10 @@ html[data-season="xmas"] .ks-strip {
 .xmas-lights i:nth-child(4n + 1)::after {
   animation-delay: -1.3s;
 }
+/* New Year: a string of warm festoon bulbs, no red or green. */
+html[data-season="newyear"] .xmas-lights i:nth-child(n) {
+  --c: var(--xmas-gold);
+}
 @keyframes xmas-twinkle {
   50% {
     opacity: 0.3;
@@ -114,6 +123,25 @@ html[data-season="xmas"] .ks-strip {
   to {
     transform: translate3d(var(--drift), 108vh, 0) rotate(200deg);
   }
+}
+/* Confetti: solid strips in gold, red and ink instead of outlined flakes. */
+.ny-confetti svg {
+  stroke: none;
+  fill: var(--xmas-gold);
+}
+.ny-confetti svg:nth-child(3n + 2) {
+  fill: var(--ks-accent);
+}
+.ny-confetti svg:nth-child(3n) {
+  fill: var(--ks-ink);
+}
+@keyframes ny-fall {
+  to {
+    transform: translate3d(var(--drift), 108vh, 0) rotate(540deg);
+  }
+}
+.ny-confetti svg {
+  animation-name: ny-fall;
 }
 html[data-snow="off"] .xmas-snow {
   display: none;
@@ -150,6 +178,10 @@ html[data-snow="off"] .xmas-snow-toggle span:last-child {
 }
 .xmas-tag:hover {
   transform: translateY(-4px);
+}
+/* New Year cards: same clipped card, hole in the midnight band colour. */
+.ny-card .xmas-tag-hole {
+  background: var(--ny-midnight);
 }
 .xmas-tag-hole {
   align-self: center;

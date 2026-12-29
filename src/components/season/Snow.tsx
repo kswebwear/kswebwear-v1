@@ -22,10 +22,12 @@ const FLAKES = [
   [92, 4, 22, -1, 18],
 ] as const;
 
-/** Twenty flakes, transform-only so they stay on the compositor. Never takes clicks. */
-export default function Snow() {
+/** Twenty flakes (or confetti strips for New Year), transform-only so they stay on the compositor. Never takes clicks. */
+export default function Snow({ variant = "snow" }: { variant?: "snow" | "confetti" }) {
+  const confetti = variant === "confetti";
+
   return (
-    <div className="season-only xmas-snow" aria-hidden="true">
+    <div className={`season-only xmas-snow${confetti ? " ny-confetti" : ""}`} aria-hidden="true">
       {FLAKES.map(([x, size, fall, offset, drift]) => (
         <svg
           key={x}
@@ -40,7 +42,11 @@ export default function Snow() {
             } as React.CSSProperties
           }
         >
-          <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5" />
+          {confetti ? (
+            <rect x="8" y="2" width="8" height="20" />
+          ) : (
+            <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5" />
+          )}
         </svg>
       ))}
     </div>

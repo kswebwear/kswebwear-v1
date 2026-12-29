@@ -2,13 +2,14 @@ import Link from "next/link";
 import LogoMark from "./LogoMark";
 import SnowToggle from "@/components/season/SnowToggle";
 import { SITE_CONFIG } from "@/lib/constants";
-import { xmasActive } from "@/lib/season";
+import { activeSeason } from "@/lib/season";
 
 const linkClass = "inline-flex min-h-6 items-center text-ks-paper no-underline hover:underline";
 const colHead = "ks-label text-ks-on-dark-muted";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
+  const season = activeSeason();
 
   return (
     <footer className="bg-ks-ink text-[15px] text-ks-on-dark max-md:pb-[calc(var(--ks-btn-h)+3rem)]">
@@ -55,7 +56,7 @@ export default function SiteFooter() {
             © {year} {SITE_CONFIG.name}
             {SITE_CONFIG.abn && ` · ABN ${SITE_CONFIG.abn}`}
           </span>
-          {xmasActive() && <SnowToggle />}
+          {season && <SnowToggle label={season === "newyear" ? "Confetti" : "Snow"} />}
           <span>{SITE_CONFIG.legalName}</span>
         </div>
       </div>

@@ -6,7 +6,9 @@ import { Menu, X } from "lucide-react";
 import Button from "./Button";
 import LogoMark from "./LogoMark";
 import FairyLights from "@/components/season/FairyLights";
+import PartyHat from "@/components/season/PartyHat";
 import SantaHat from "@/components/season/SantaHat";
+import type { Season } from "@/lib/season";
 import { SITE_CONFIG, waLink } from "@/lib/constants";
 
 const links = [
@@ -22,7 +24,7 @@ const externalProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const linkClass = "inline-flex min-h-ks-tap items-center text-[15px] font-medium text-ks-ink no-underline hover:text-ks-muted";
 
-export default function SiteHeader({ festive = false }: { festive?: boolean }) {
+export default function SiteHeader({ season = null }: { season?: Season | null }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,7 +37,8 @@ export default function SiteHeader({ festive = false }: { festive?: boolean }) {
         >
           <span className="relative flex">
             <LogoMark />
-            {festive && <SantaHat />}
+            {season === "xmas" && <SantaHat />}
+            {season === "newyear" && <PartyHat />}
           </span>
           <span className="ks-title text-lg tracking-[-0.01em]">{SITE_CONFIG.name}</span>
         </Link>
@@ -81,7 +84,7 @@ export default function SiteHeader({ festive = false }: { festive?: boolean }) {
           </div>
         </nav>
       )}
-      {festive && <FairyLights />}
+      {season && <FairyLights />}
     </header>
   );
 }
