@@ -11,9 +11,9 @@ export default function Steps({ steps, onDark = false }: { steps: Step[]; onDark
       {steps.map((step, i) => (
         <li
           key={step.title}
-          className={clsx("flex flex-col gap-3 border-t pt-6", onDark ? "border-ks-body" : "border-ks-line")}
+          className={clsx("flex flex-col gap-3 border-t pt-6", onDark ? "border-ks-band-line" : "border-ks-line")}
         >
-          <span className={clsx("font-ks-mono text-sm", onDark ? "text-ks-accent-on-dark" : "text-ks-accent")}>
+          <span className={clsx("font-ks-mono text-sm", onDark ? "text-ks-accent-on-dark" : "text-ks-accent-text")}>
             {String(i + 1).padStart(2, "0")}
           </span>
           <h3 className="ks-title text-2xl">{step.title}</h3>

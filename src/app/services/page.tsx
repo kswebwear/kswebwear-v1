@@ -43,7 +43,7 @@ function CheckList({ items, onDark = false }: { items: string[]; onDark?: boolea
     <ul className="m-0 flex list-none flex-col gap-3 p-0">
       {items.map((item) => (
         <li key={item} className={`flex items-center gap-3 text-base ${onDark ? "text-ks-on-dark" : "text-ks-body"}`}>
-          <Check size={16} aria-hidden="true" className={onDark ? "text-ks-accent-on-dark" : "text-ks-accent"} />
+          <Check size={16} aria-hidden="true" className={onDark ? "text-ks-accent-on-dark" : "text-ks-accent-text"} />
           {item}
         </li>
       ))}
@@ -64,7 +64,7 @@ export default function ServicesPage() {
         </Button>
       </PageHero>
 
-      <section className="bg-ks-fog">
+      <section className="bg-ks-fog dark:border-y dark:border-ks-line">
         <div className="ks-container ks-section-y flex flex-col gap-10">
           <SectionHeader
             eyebrow="Pricing"
@@ -102,7 +102,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-ks-ink text-ks-on-dark">
+      <section className="bg-ks-band text-ks-on-dark dark:border-y dark:border-ks-line">
         <div className="ks-container ks-section-y flex flex-wrap gap-x-20 gap-y-10">
           <div className="flex flex-[1_1_17rem] flex-col gap-3">
             <Eyebrow onDark>DTF printing</Eyebrow>
@@ -125,7 +125,7 @@ export default function ServicesPage() {
           <ol className="m-0 grid list-none grid-cols-1 gap-10 p-0 md:grid-cols-2">
             {toSend.map((item, i) => (
               <li key={item.title} className="flex flex-col gap-3 border-t border-ks-line pt-6">
-                <span className="font-ks-mono text-sm text-ks-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-ks-mono text-sm text-ks-accent-text">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="ks-title text-2xl">{item.title}</h3>
                 <p className="text-base leading-[1.55] text-ks-body">{item.desc}</p>
               </li>

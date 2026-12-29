@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import Button from "./Button";
 import LogoMark from "./LogoMark";
+import ThemeToggle from "./ThemeToggle";
 import FairyLights from "@/components/season/FairyLights";
 import PartyHat from "@/components/season/PartyHat";
 import SantaHat from "@/components/season/SantaHat";
@@ -29,13 +30,13 @@ export default function SiteHeader({ season = null }: { season?: Season | null }
 
   return (
     <header className="relative border-b border-ks-line bg-ks-paper">
-      <div className="ks-container flex items-center justify-between gap-x-8 gap-y-4 py-3.5 md:py-[1.125rem]">
+      <div className="ks-container flex items-center justify-between gap-x-4 gap-y-4 py-3.5 md:gap-x-8 md:py-[1.125rem]">
         <Link
           href="/"
           aria-label={`${SITE_CONFIG.name} home`}
           className="flex items-center gap-3 text-ks-ink no-underline"
         >
-          <span className="relative flex">
+          <span className="relative flex flex-none">
             <LogoMark />
             {season === "xmas" && <SantaHat />}
             {season === "newyear" && <PartyHat />}
@@ -51,20 +52,22 @@ export default function SiteHeader({ season = null }: { season?: Season | null }
           ))}
         </nav>
 
-        <Button href={waLink("default")} className="hidden md:inline-flex">
-          Get a quote
-        </Button>
-
-        <button
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-ks-tap w-ks-tap items-center justify-center border border-ks-line text-ks-ink md:hidden"
-        >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Button href={waLink("default")} className="hidden md:inline-flex">
+            Get a quote
+          </Button>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-ks-tap w-ks-tap items-center justify-center border border-ks-line text-ks-ink md:hidden"
+          >
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {open && (

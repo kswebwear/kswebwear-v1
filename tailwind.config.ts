@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -22,6 +23,10 @@ const config: Config = {
           "on-dark-muted": "var(--ks-on-dark-muted)",
           accent: "var(--ks-accent)",
           "accent-on-dark": "var(--ks-accent-on-dark)",
+          "accent-text": "var(--ks-accent-text)",
+          band: "var(--ks-band)",
+          "band-line": "var(--ks-band-line)",
+          "on-band": "var(--ks-on-band)",
         },
         brand: {
           navy: "#1A1A2E",

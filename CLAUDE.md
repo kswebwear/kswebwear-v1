@@ -41,6 +41,7 @@ My decisions, patterns, bugs solved, and preferences are there.
 - Fonts self-hosted via next/font/google (no external @import)
 - CSP: no unsafe-eval, no data:/blob: in img-src, self-hosted fonts only
 - HSTS enabled
+- Dark theme (29 Dec 2026): `html[data-theme="dark"]` in `src/styles/tokens.css`, switched by `ThemeToggle` in the header, saved as `ks-theme` in localStorage. Light is the default. In dark the whole page is one background: fog and band sections take the paper colour, so give them `dark:border-y dark:border-ks-line`. `ink` and `paper` flip with the theme, so use them only as a pair. For a band that stays dark use `bg-ks-band` + `text-ks-on-band` (hairlines `border-ks-band-line`); white text on the red uses `text-ks-on-band`; red text uses `text-ks-accent-text`, red fills use `bg-ks-accent`
 - Form validation: maxLength/minLength on all fields, 5s rate limiting
 
 ## Site Structure (Do Not Change)

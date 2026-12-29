@@ -208,7 +208,7 @@ export default function PortfolioGrid() {
             onClick={() => setActive(cat)}
             aria-pressed={active === cat}
             className={`min-h-ks-tap border-[1.5px] border-ks-ink px-5 text-base font-bold transition-colors duration-150 ${
-              active === cat ? "bg-ks-ink text-ks-paper" : "bg-ks-paper text-ks-ink hover:bg-ks-fog"
+              active === cat ? "bg-ks-ink text-ks-paper" : "bg-ks-paper text-ks-ink hover:bg-ks-fog dark:hover:bg-ks-placeholder"
             }`}
           >
             {cat}

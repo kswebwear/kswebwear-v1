@@ -30,9 +30,9 @@ export default function PortfolioPage() {
         </Button>
       </PageHero>
 
-      <section className="bg-ks-ink text-ks-on-dark">
+      <section className="bg-ks-band text-ks-on-dark dark:border-y dark:border-ks-line">
         <div className="ks-container ks-section-y flex flex-wrap items-center gap-x-14 gap-y-10">
-          <div className="min-w-0 flex-[1_1_26rem] bg-ks-ink">
+          <div className="min-w-0 flex-[1_1_26rem] bg-ks-band">
             <video
               src="/videos/portfolio-showcase.mp4"
               controls

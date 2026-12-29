@@ -4,7 +4,7 @@ import { PRICE_ROWS, waLink } from "@/lib/constants";
 
 export default function HomePricing() {
   return (
-    <section id="pricing" className="bg-ks-fog">
+    <section id="pricing" className="bg-ks-fog dark:border-y dark:border-ks-line">
       <div className="ks-container ks-section-y flex flex-col gap-10">
         <SectionHeader
           number="01"

@@ -19,11 +19,11 @@ interface ButtonProps {
 const base = "inline-flex items-center justify-center gap-3 font-bold no-underline rounded-ks transition-colors duration-150";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ks-accent text-ks-paper hover:bg-ks-ink",
+  primary: "bg-ks-accent text-ks-on-band hover:bg-ks-ink hover:text-ks-paper",
   secondary: "border-[1.5px] border-ks-ink text-ks-ink hover:bg-ks-ink hover:text-ks-paper",
   // Used on accent backgrounds (CtaBand) where primary would disappear.
-  ink: "bg-ks-ink text-ks-paper hover:bg-ks-paper hover:text-ks-ink",
-  link: "text-ks-accent hover:text-ks-ink",
+  ink: "bg-ks-band text-ks-on-band hover:bg-ks-on-band hover:text-ks-band",
+  link: "text-ks-accent-text hover:text-ks-ink",
 };
 
 const sizes: Record<Size, string> = {

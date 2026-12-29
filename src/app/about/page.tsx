@@ -71,7 +71,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ks-fog">
+      <section className="bg-ks-fog dark:border-y dark:border-ks-line">
         <div className="ks-container ks-section-y flex flex-col gap-10">
           <SectionHeader eyebrow="What we stand for" title="Our values." />
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
