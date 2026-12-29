@@ -11,6 +11,8 @@
   --xmas-snow: #7FA9CB;
   --ny-midnight: #101B36;
   --ny-midnight-line: #2C3B63;
+  /* Shows on paper, fog and the midnight band alike. */
+  --ny-confetti-blue: #6F86B8;
 }
 
 /* Put these on wrappers that carry no display utility of their own. */
@@ -77,7 +79,6 @@ html[data-season="newyear"] .ks-strip {
   height: 11px;
   border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
   background: var(--c);
-  box-shadow: 0 0 8px 1px var(--c);
 }
 /* Only every second bulb twinkles: half the layers, and it reads as a real string. */
 .xmas-lights i:nth-child(odd)::after {
@@ -124,16 +125,18 @@ html[data-season="newyear"] .xmas-lights i:nth-child(n) {
     transform: translate3d(var(--drift), 108vh, 0) rotate(200deg);
   }
 }
-/* Confetti: solid strips in gold, red and ink instead of outlined flakes. */
+/* Confetti: solid strips instead of outlined flakes. Gold and a slate blue only: red is kept
+   for actions, and ink strips read as specks of dirt over the copy. */
 .ny-confetti svg {
   stroke: none;
   fill: var(--xmas-gold);
 }
-.ny-confetti svg:nth-child(3n + 2) {
-  fill: var(--ks-accent);
-}
 .ny-confetti svg:nth-child(3n) {
-  fill: var(--ks-ink);
+  fill: var(--ny-confetti-blue);
+}
+/* Fewer pieces than snow: solid strips are heavier on the eye than outlined flakes. */
+.ny-confetti svg:nth-child(n + 15) {
+  display: none;
 }
 @keyframes ny-fall {
   to {
@@ -179,9 +182,9 @@ html[data-snow="off"] .xmas-snow-toggle span:last-child {
 .xmas-tag:hover {
   transform: translateY(-4px);
 }
-/* New Year cards: same clipped card, hole in the midnight band colour. */
-.ny-card .xmas-tag-hole {
-  background: var(--ny-midnight);
+/* New Year cards: the same card without the gift-tag shape, so corners stay square. */
+.ny-card {
+  clip-path: none;
 }
 .xmas-tag-hole {
   align-self: center;
