@@ -1,6 +1,5 @@
 import { MessageCircle } from "lucide-react";
 import Button from "@/components/ks/Button";
-import NewYearLine from "./NewYearLine";
 import { NEWYEAR, NEWYEAR_IDEAS, newYearWaLink } from "@/lib/season";
 
 export default function HomeNewYear() {
@@ -25,9 +24,8 @@ export default function HomeNewYear() {
                 href={newYearWaLink(item.idea)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="xmas-tag ny-card group flex flex-1 flex-col gap-3 bg-ks-paper px-6 pb-6 pt-5 text-ks-ink no-underline focus-visible:outline-offset-[-8px]"
+                className="xmas-tag ny-card group flex flex-1 flex-col gap-3 bg-ks-paper p-6 text-ks-ink no-underline focus-visible:outline-offset-[-4px]"
               >
-                <span className="xmas-tag-hole" aria-hidden="true" />
                 <span className="ks-label border-b border-dashed border-ks-line-strong pb-3 text-ks-muted">
                   For: {item.to}
                 </span>
@@ -41,7 +39,7 @@ export default function HomeNewYear() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-[var(--ny-midnight-line)] pt-6">
           <p className="ks-label text-[13px] text-ks-paper">
-            <NewYearLine />
+            Minimum 2 shirts · Mix sizes · 10+ ask for a bulk price
           </p>
           <Button href={newYearWaLink("not sure yet, need ideas")} size="lg" icon={<MessageCircle size={20} aria-hidden="true" />}>
             Order for {NEWYEAR.year}

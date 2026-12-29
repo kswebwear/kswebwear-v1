@@ -8,7 +8,7 @@ export default function UtilityStrip() {
 
   return (
     <div className="ks-strip bg-ks-ink font-ks-mono text-ks-label tracking-[0.04em] text-ks-paper">
-      <div className="ks-container flex flex-wrap justify-between gap-x-6 gap-y-2 py-2.5">
+      <div className="ks-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2.5">
         <span className="season-off">DTF PRINTING · TALLAWONG NSW 2762 · FROM 2 SHIRTS</span>
         {season && (
           <span className="season-only uppercase">
