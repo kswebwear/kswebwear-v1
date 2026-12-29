@@ -63,7 +63,7 @@ export default function HomeHero() {
             className="object-cover"
           />
         </div>
-        <div className="flex flex-col justify-between bg-ks-ink p-5 text-ks-paper">
+        <div className="flex flex-col justify-between bg-ks-band p-5 dark:bg-ks-placeholder text-ks-on-band">
           <span className="ks-label text-ks-on-dark-muted">Local pickup</span>
           <span className="ks-title text-[length:var(--ks-h3)] leading-[1.15]">
             Tallawong, NSW. Delivery for larger orders.

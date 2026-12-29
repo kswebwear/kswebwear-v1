@@ -25,7 +25,7 @@ const hours = [
 ];
 
 const detail = "flex flex-col gap-1 border-t border-ks-line pt-4";
-const detailLink = "text-ks-ink underline underline-offset-4 hover:text-ks-accent";
+const detailLink = "text-ks-ink underline underline-offset-4 hover:text-ks-accent-text";
 
 export default function ContactPage() {
   return (
@@ -59,7 +59,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-ks-fog">
+      <section className="bg-ks-fog dark:border-t dark:border-ks-line">
         <div className="ks-container ks-section-y flex flex-wrap gap-x-20 gap-y-12">
           <div className="flex min-w-0 flex-[1_1_17rem] flex-col gap-5">
             <h2 className="ks-display text-ks-h3 leading-none tracking-[-0.02em]">Contact details</h2>

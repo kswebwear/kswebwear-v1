@@ -81,7 +81,7 @@ export default function ContactForm() {
           href={waLink("default")}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-ks-accent underline underline-offset-4 hover:text-ks-ink"
+          className="font-semibold text-ks-accent-text underline underline-offset-4 hover:text-ks-ink"
         >
           Message us on WhatsApp
         </a>
@@ -92,12 +92,12 @@ export default function ContactForm() {
         {/* Name */}
         <div>
           <label className="ks-label mb-2 block text-ks-muted">
-            Full Name <span className="text-ks-accent">*</span>
+            Full Name <span className="text-ks-accent-text">*</span>
           </label>
           <input
             type="text"
             placeholder="Your name"
-            className={`ks-input ${errors.name ? "border-ks-accent" : ""}`}
+            className={`ks-input ${errors.name ? "border-ks-accent-text" : ""}`}
             {...register("name", {
               required: "Name is required",
               minLength: { value: 2, message: "Name is too short" },
@@ -105,7 +105,7 @@ export default function ContactForm() {
             })}
           />
           {errors.name && (
-            <p className="mt-1.5 text-sm text-ks-accent">{errors.name.message}</p>
+            <p className="mt-1.5 text-sm text-ks-accent-text">{errors.name.message}</p>
           )}
         </div>
 
@@ -113,12 +113,12 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="ks-label mb-2 block text-ks-muted">
-              Email <span className="text-ks-accent">*</span>
+              Email <span className="text-ks-accent-text">*</span>
             </label>
             <input
               type="email"
               placeholder="you@email.com"
-              className={`ks-input ${errors.email ? "border-ks-accent" : ""}`}
+              className={`ks-input ${errors.email ? "border-ks-accent-text" : ""}`}
               {...register("email", {
                 required: "Email is required",
                 maxLength: { value: 254, message: "Email is too long" },
@@ -129,7 +129,7 @@ export default function ContactForm() {
               })}
             />
             {errors.email && (
-              <p className="mt-1.5 text-sm text-ks-accent">{errors.email.message}</p>
+              <p className="mt-1.5 text-sm text-ks-accent-text">{errors.email.message}</p>
             )}
           </div>
           <div>
@@ -150,10 +150,10 @@ export default function ContactForm() {
         {/* Service */}
         <div>
           <label className="ks-label mb-2 block text-ks-muted">
-            What do you need? <span className="text-ks-accent">*</span>
+            What do you need? <span className="text-ks-accent-text">*</span>
           </label>
           <select
-            className={`ks-input ${errors.service ? "border-ks-accent" : ""}`}
+            className={`ks-input ${errors.service ? "border-ks-accent-text" : ""}`}
             {...register("service", { required: "Please select a service" })}
             defaultValue=""
           >
@@ -167,7 +167,7 @@ export default function ContactForm() {
             ))}
           </select>
           {errors.service && (
-            <p className="mt-1.5 text-sm text-ks-accent">{errors.service.message}</p>
+            <p className="mt-1.5 text-sm text-ks-accent-text">{errors.service.message}</p>
           )}
         </div>
 
@@ -189,12 +189,12 @@ export default function ContactForm() {
         {/* Message */}
         <div>
           <label className="ks-label mb-2 block text-ks-muted">
-            Tell us about your project <span className="text-ks-accent">*</span>
+            Tell us about your project <span className="text-ks-accent-text">*</span>
           </label>
           <textarea
             rows={4}
             placeholder="Describe your design idea, shirt colour, any deadline, or just say hi..."
-            className={`ks-input resize-none ${errors.message ? "border-ks-accent" : ""}`}
+            className={`ks-input resize-none ${errors.message ? "border-ks-accent-text" : ""}`}
             {...register("message", {
               required: "Please describe your project",
               minLength: { value: 10, message: "Please give us a bit more detail" },
@@ -202,7 +202,7 @@ export default function ContactForm() {
             })}
           />
           {errors.message && (
-            <p className="mt-1.5 text-sm text-ks-accent">{errors.message.message}</p>
+            <p className="mt-1.5 text-sm text-ks-accent-text">{errors.message.message}</p>
           )}
         </div>
 

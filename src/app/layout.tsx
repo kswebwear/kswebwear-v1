@@ -46,6 +46,9 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 // off after its end date, and it restores the visitor's "snow off" choice.
 const seasonGuard = (end: string) => `(function(){try{var r=document.documentElement,t=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date());if(t>"${end}")r.removeAttribute("data-season");if(localStorage.getItem("ks-snow")==="off")r.setAttribute("data-snow","off")}catch(e){}})()`;
 
+// Also before first paint: restores the visitor's dark theme choice so the page never flashes light.
+const themeGuard = `(function(){try{if(localStorage.getItem("ks-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`;
+
 export const metadata: Metadata = {
   title: {
     default: `${SITE_CONFIG.name} | Custom T-Shirt Printing Tallawong`,
@@ -99,6 +102,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-ks-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeGuard }} />
         {season && <script dangerouslySetInnerHTML={{ __html: seasonGuard(SEASON_END[season]) }} />}
         <UtilityStrip />
         <SiteHeader season={season} />

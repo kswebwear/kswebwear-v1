@@ -5,7 +5,7 @@ import { XMAS_IDEAS, xmasWaLink } from "@/lib/season";
 
 export default function HomeChristmas() {
   return (
-    <section id="christmas" className="season-only bg-[var(--xmas-pine)] text-ks-paper">
+    <section id="christmas" className="season-only bg-[var(--xmas-pine)] text-ks-on-band">
       <div className="ks-container ks-section-y flex flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div className="flex max-w-[36em] flex-col gap-3">
@@ -33,14 +33,14 @@ export default function HomeChristmas() {
                 </span>
                 <h3 className="ks-title text-ks-h3 leading-[1.15]">{item.title}</h3>
                 <p className="text-base leading-[1.55] text-ks-body">{item.body}</p>
-                <span className="mt-auto pt-2 font-bold text-ks-accent group-hover:text-ks-ink">Get a quote →</span>
+                <span className="mt-auto pt-2 font-bold text-ks-accent-text group-hover:text-ks-ink">Get a quote →</span>
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-[var(--xmas-pine-line)] pt-6">
-          <p className="ks-label text-[13px] text-ks-paper">
+          <p className="ks-label text-[13px] text-ks-on-band">
             <XmasCountdown />
           </p>
           <Button href={xmasWaLink("not sure yet, need ideas")} size="lg" icon={<MessageCircle size={20} aria-hidden="true" />}>
